@@ -121,6 +121,14 @@ export default {
           foreground: "hsl(var(--welcome-foreground))",
           muted: "hsl(var(--welcome-muted))",
         },
+        festive: {
+          DEFAULT: "hsl(var(--festive-navy))",
+          foreground: "hsl(var(--festive-foreground))",
+          orange: "hsl(var(--festive-orange))",
+          gold: "hsl(var(--festive-gold))",
+          pine: "hsl(var(--festive-pine))",
+          skyline: "hsl(var(--festive-skyline))",
+        },
         // Product finish swatches
         finish: {
           sky: "hsl(var(--finish-sky))",

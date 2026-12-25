@@ -48,6 +48,13 @@
     --welcome-foreground: 0 0% 96%;
     --welcome-muted: 0 0% 65%;
     --welcome-shadow: 0 24px 80px hsl(0 0% 0% / 0.45);
+    --festive-navy: 216 62% 13%;
+    --festive-orange: 24 94% 48%;
+    --festive-gold: 42 59% 63%;
+    --festive-pine: 158 23% 33%;
+    --festive-skyline: 216 51% 22%;
+    --festive-foreground: 40 33% 96%;
+    --festive-shadow: 0 0% 0%;
 
     /* Neutrals */
     --ink: 240 3% 12%;

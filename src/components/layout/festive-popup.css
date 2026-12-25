@@ -1,60 +1,62 @@
-/* Seasonal styles are scoped so no existing website surface changes. */
+/* All seasonal decoration is scoped to the popup and uses shared brand tokens. */
 .festive-popup {
-  --festive-navy: 216 62% 13%;
-  --festive-orange: #ed6307;
-  --festive-gold: #d8b66a;
-  position: fixed;
-  z-index: 110;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: min(560px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
-  overflow: auto;
-  border-radius: 15px;
-  border: 1px solid rgb(216 182 106 / 30%);
-  background: hsl(var(--festive-navy));
-  color: #fff;
-  box-shadow: 0 24px 90px rgb(0 0 0 / 30%);
-  font-family: var(--font-body);
-  outline: none;
+  position: fixed; z-index: 110; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto;
+  border-radius: 15px; border: 1px solid hsl(var(--festive-gold) / .35);
+  background: hsl(var(--festive-navy)); color: hsl(var(--festive-foreground));
+  box-shadow: 0 24px 90px hsl(var(--festive-shadow) / .35); font-family: var(--font-body); outline: none;
 }
-.festive-overlay { position: fixed; inset: 0; z-index: 109; background: rgb(0 0 0 / 35%); }
+.festive-overlay { position: fixed; inset: 0; z-index: 109; background: hsl(var(--festive-shadow) / .4); }
 .festive-popup[data-state="closed"], .festive-overlay[data-state="closed"] { animation: festive-fade-out 240ms ease-out both; }
-.festive-content { position: relative; z-index: 1; padding: 28px 36px 38px; }
-.festive-topline { display: flex; align-items: center; justify-content: space-between; }
-.festive-close { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: rgb(255 255 255 / 75%); }
-.festive-close:hover { background: rgb(255 255 255 / 10%); color: #fff; }
-.festive-close:focus-visible { outline: 2px solid var(--festive-gold); outline-offset: 2px; }
-.festive-kicker { margin-top: 32px; color: var(--festive-gold); font-size: 12px; font-weight: 500; }
-.festive-popup .festive-title { margin-top: 14px; max-width: 440px; font-family: var(--font-display); font-size: 36px; line-height: 1.15; font-weight: 600; }
-.festive-title span { color: var(--festive-gold); }
-.festive-rule { width: 36px; height: 2px; margin: 22px 0; background: var(--festive-orange); }
-.festive-popup .festive-message { max-width: 405px; color: rgb(255 255 255 / 80%); font-size: 15px; line-height: 1.75; }
-.festive-signature { margin-top: 32px; font-size: 11px; font-weight: 600; color: rgb(255 255 255 / 90%); }
-.festive-signature span { display: block; margin-top: 3px; font-weight: 400; color: rgb(255 255 255 / 50%); }
+.festive-content { position: relative; z-index: 1; padding: 45px 52px 134px; text-align: center; }
+.festive-topline { display: flex; align-items: center; justify-content: center; }
+.festive-topline img { width: 180px; height: 44px; object-position: center; }
+.festive-close { position: absolute; right: 16px; top: 32px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: hsl(var(--festive-foreground) / .75); }
+.festive-close:hover { background: hsl(var(--festive-foreground) / .1); color: hsl(var(--festive-foreground)); }
+.festive-close:focus-visible { outline: 1px solid hsl(var(--festive-gold)); outline-offset: 2px; }
+.festive-kicker { margin-top: 28px; color: hsl(var(--festive-gold)); font-size: 12px; font-weight: 500; }
+.festive-popup .festive-title { margin: 14px auto 0; max-width: 460px; font-family: var(--font-display); font-size: 36px; line-height: 1.15; font-weight: 600; }
+.festive-title span { color: hsl(var(--festive-gold)); }
+.festive-rule { width: 36px; height: 2px; margin: 22px auto; background: hsl(var(--festive-orange)); }
+.festive-popup .festive-message { max-width: 430px; margin: 0 auto; color: hsl(var(--festive-foreground) / .82); font-size: 15px; line-height: 1.75; }
+.festive-signature { margin-top: 26px; font-size: 11px; font-weight: 600; color: hsl(var(--festive-foreground) / .9); }
+.festive-signature span { display: block; margin-top: 3px; font-weight: 400; color: hsl(var(--festive-foreground) / .6); }
 .festive-decorations { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.festive-trees { position: absolute; right: 14px; bottom: 16px; display: flex; align-items: flex-end; gap: 2px; opacity: .32; }
-.festive-tree { width: 65px; height: 105px; color: #638e80; }
-.festive-tree-small { width: 39px; height: 66px; }
-.festive-snow { position: absolute; top: -8px; width: 3px; height: 3px; border-radius: 50%; background: rgb(255 255 255 / 42%); animation: festive-snowfall linear infinite; }
-.festive-burst { position: absolute; width: 44px; height: 44px; opacity: 0; animation: festive-burst 1.6s ease-out both; }
-.festive-burst-0 { right: 85px; top: 45px; animation-delay: .3s; }
-.festive-burst-1 { right: 32px; top: 175px; animation-delay: 1.2s; }
-.festive-burst-2 { left: 18px; bottom: 75px; animation-delay: 2.1s; }
-.festive-burst span { position: absolute; left: 21px; top: 0; width: 1px; height: 8px; background: var(--festive-gold); transform-origin: 1px 22px; }
-.festive-progress { height: 3px; background: rgb(255 255 255 / 9%); }
-.festive-progress-fill { height: 100%; background: var(--festive-orange); transform-origin: left; animation: festive-countdown 4s linear forwards; }
+.festive-string-lights { position: absolute; top: 0; left: 0; width: 100%; height: 48px; }
+.festive-bulb { animation: festive-twinkle 2.6s ease-in-out infinite alternate; filter: drop-shadow(0 0 3px hsl(var(--festive-gold) / .7)); }
+.festive-tree-left, .festive-tree-right { position: absolute; bottom: 16px; z-index: 1; }
+.festive-tree-left { left: 20px; }
+.festive-tree-right { right: 20px; }
+.festive-tree { width: 95px; height: 170px; color: hsl(var(--festive-pine)); }
+.festive-tree-lights { animation: festive-twinkle 2.1s ease-in-out infinite alternate; filter: drop-shadow(0 0 2px hsl(var(--festive-gold) / .6)); }
+.festive-tree-right .festive-tree-lights { animation-delay: .9s; }
+.festive-skyline { position: absolute; bottom: 2px; width: 100%; height: 88px; opacity: .65; }
+.festive-snow { position: absolute; top: -8px; width: 3px; height: 3px; border-radius: 50%; background: hsl(var(--festive-foreground) / .42); animation: festive-snowfall linear infinite; }
+.festive-burst { position: absolute; width: 74px; height: 74px; opacity: 0; animation: festive-burst 1.6s ease-out both; }
+.festive-burst-0 { right: 55px; top: 115px; animation-delay: .3s; }
+.festive-burst-1 { left: 35px; top: 170px; animation-delay: 1.2s; }
+.festive-burst-2 { right: 105px; top: 200px; animation-delay: 2.1s; }
+.festive-burst span { position: absolute; left: 36px; top: 0; width: 1px; height: 12px; background: hsl(var(--festive-gold)); transform-origin: 1px 37px; }
+.festive-progress { position: relative; z-index: 2; height: 3px; background: hsl(var(--festive-gold) / .12); }
+.festive-progress-fill { height: 100%; background: hsl(var(--festive-gold)); transform-origin: left; animation: festive-countdown 4s linear forwards; }
 @keyframes festive-countdown { to { transform: scaleX(0); } }
 @keyframes festive-fade-out { to { opacity: 0; } }
-@keyframes festive-snowfall { to { transform: translate(18px, 570px); } }
-@keyframes festive-burst { 0% { opacity: 0; scale: .4; } 25% { opacity: .55; } 100% { opacity: 0; scale: 1.4; } }
+@keyframes festive-snowfall { to { transform: translate(18px, 700px); } }
+@keyframes festive-burst { 0% { opacity: 0; scale: .4; } 25% { opacity: .18; } 100% { opacity: 0; scale: 1.4; } }
+@keyframes festive-twinkle { from { opacity: .55; } to { opacity: 1; } }
 @media (max-width: 480px) {
-  .festive-content { padding: 24px 24px 32px; }
+  .festive-content { padding: 48px 24px 114px; }
+  .festive-topline img { width: 155px; height: 38px; }
+  .festive-close { right: 7px; top: 35px; }
   .festive-popup .festive-title { font-size: 28px; }
   .festive-kicker { margin-top: 26px; }
   .festive-popup .festive-message { font-size: 14px; }
-  .festive-trees { opacity: .22; right: 4px; }
+  .festive-tree { width: 58px; height: 100px; }
+  .festive-tree-left { left: 10px; }
+  .festive-tree-right { right: 10px; }
+  .festive-skyline { height: 68px; }
+  .festive-burst-0 { right: 5px; }
+  .festive-burst-1 { left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .festive-popup, .festive-overlay, .festive-popup * { animation: none !important; transition: none !important; }
